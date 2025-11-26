@@ -1,16 +1,455 @@
 ---
+import Navbar from "../Components/Navbar.jsx";
+import Slider from "../Components/Slider.jsx";
+import Footer from "../Components/Footer.jsx";
 
+
+/* Data used by the page */
+const attractions = [
+  {
+    id: "konark",
+    title: "Konark Sun Temple",
+    image: "/images/sunrise.jpg",
+    desc:
+      "The UNESCO World Heritage site famous for its magnificent stone chariot and detailed carvings."
+  },
+  {
+    id: "puri",
+    title: "Puri Jagannath Temple",
+    image: "/images/jagannath.jpg",
+    desc:
+      "A major pilgrimage site home to the celebrated Rath Yatra — an iconic chariot festival."
+  },
+  {
+    id: "chilika",
+    title: "Chilika Lake",
+    image: "/images/Chilika.jpg",
+    desc:
+      "Asia’s largest brackish water lagoon — home to migratory birds and Irrawaddy dolphins."
+  },
+  {
+    id: "bbsr",
+    title: "Bhubaneswar Temples",
+    image: "/images/Khandagari_and_Udaygiri.jpg",
+    desc:
+      "The ‘Temple City’ with ancient wonders like Lingaraj, Mukteswar & Rajarani Temple."
+  }
+];
+
+const festivals = [
+  {
+    title: "Rath Yatra",
+    image: "/images/Rath-Yatra.jpg",
+    desc: "The grand chariot festival held each year in Puri."
+  },
+  {
+    title: "Konark Dance Festival",
+    image: "/images/Odishi.jpg",
+    desc: "Classical dance festival against the dramatic backdrop of the Sun Temple."
+  },
+  {
+    title: "Durga Puja",
+    image: "/images/Durga-puja.jpg",
+    desc: "Colorful celebrations across Odisha, especially Cuttack & Bhubaneswar."
+  }
+];
+/* Add this data above in your code */
+const foods = [
+   {
+    title: "Abhada",
+    image: "/images/Abhada.jpg",
+    desc: "A soft, sweet, deep-fried delicacy made from chhena and sugar, often enjoyed during festivals."
+  },
+  {
+    title: "Pakhala Bhata",
+    image: "/images/Pakhala.jpg",
+    desc: "Fermented rice dish served with fried or mashed vegetables, a traditional summer favorite."
+  },
+  {
+    title: "Rasgulla",
+    image: "/images/Rasagola.jpg",
+    desc: "Soft, spongy, syrupy dessert originating from Odisha, made from chhena (Indian cottage cheese)."
+  },
+  {
+    title: "Dalma",
+    image: "/images/Dalma.jpg",
+    desc: "A wholesome lentil and vegetable curry seasoned with ginger, garlic, and traditional spices."
+  },
+  {
+    title: "Chhena Poda",
+    image: "/images/Chhenapoda.jpg",
+    desc: "Baked dessert made of fresh chhena, sugar, and nuts, famous across Odisha."
+  },
+  {
+    title: "Dahi Bara",
+    image: "/images/Dahibara.jpg",
+    desc: "A popular snack where lentil dumplings are soaked in yogurt and topped with spicy potato curry and chutneys."
+  },
+  {
+    title: "Chhena Jhili",
+    image: "/images/Chhenajhili.jpg",
+    desc: "Sweet fried cheese balls soaked in sugar syrup, a specialty from Nimapada, Odisha."
+  },
+  {
+    title: "Kanika",
+    image: "/images/Kanika.jpg",
+    desc: "A fragrant sweet rice preparation flavored with ghee, cardamom, and raisins, usually served during festivals."
+  },
+    {
+    title: "Khiragaja",
+    image: "/images/Khiragaja.jpg",
+    desc: "A sweet made from deep-fried rice flour and jaggery, often soaked in sugar syrup or garnished with coconut, originating from Odisha."
+  }
+,
+  {
+    title: "Rasabali",
+    image: "/images/Rasabali.jpeg",
+    desc: "A traditional sweet from Puri made of flattened cheese patties soaked in thickened, flavored milk, garnished with cardamom."
+  },
+  {
+    title: "Mathapuli",
+    image: "/images/Mathapuli.jpg",
+    desc: "A unique sweet made from chhena and jaggery, shaped into small balls or discs, often deep-fried or steamed."
+  },
+  {
+    title: "Khicede",
+    image: "/images/Khichdi.jpg",
+    desc: "A savory dish made with rice and lentils, often offered during religious rituals and festivals."
+  }
+
+];
+
+
+
+const gallery = [
+  "/galery/g1.jpg",
+  "/galery/g7.jpg",
+  "/galery/g3.jpg",
+  "/galery/g4.jpg",
+  "/galery/g5.jpg",
+  "/galery/g6.jpg",
+  "/galery/g2.jpg",
+  "/galery/g8.jpg"
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Odisha Tourism | Discover Odisha</title>
+
+  <style>
+  
+    :root{
+      --accent:#0ea5a4;
+      --muted:#6b7280;
+      --card-bg: #ffffff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#FFFFE3;
+      color:#111827;
+    }
+
+    .page-content{ padding-top:88px; }
+
+    .section-title{
+      text-align:center;
+      font-size:2rem;
+      font-weight:700;
+      margin:40px 16px 20px;
+      color:#0f172a;
+    }
+
+    .grid {
+      display:grid;
+      gap:24px;
+    }
+
+    .attractions {
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 20px 40px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .card {
+      background:var(--card-bg);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 6px 20px rgba(15,23,42,0.06);
+      opacity:0;
+      animation:fadeInUp .6s ease forwards;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 14px 40px rgba(15,23,42,0.12);
+    }
+
+    .card img{
+      width:100%;
+      height:190px;
+      object-fit:cover;
+    }
+
+    .card-body{ padding:16px; }
+    .card h3{ margin:0 0 10px; font-size:1.1rem; color:#0f172a; }
+    .card p{ margin:0; color:var(--muted); }
+
+    .festivals, .gallery-grid {
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 20px 40px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .gallery-grid img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+    }
+
+    .contact {
+      max-width:900px;
+      margin:0 auto 80px;
+      padding:30px 20px;
+      background:linear-gradient(180deg, rgba(14,165,164,0.06), rgba(14,165,164,0.02));
+      border-radius:12px;
+      text-align:center;
+    }
+
+    .btn {
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:8px;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+    }
+    /* Food card transition */
+.food-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 16px 40px rgba(15,23,42,0.2);
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.05);
+}
+/* Gallery card flip effect */
+.gallery-card {
+  perspective: 1000px;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.gallery-card-inner {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+}
+
+.gallery-card:hover .gallery-card-inner {
+  transform: rotateY(180deg);
+}
+
+.gallery-card-front,
+.gallery-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  top: 0;
+  left: 0;
+}
+
+.gallery-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-card-back {
+  background: #0ea5a4;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  transform: rotateY(180deg);
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+}
+/* CONTACT FORM */
+.contact {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, rgba(14,165,164,0.12), rgba(14,165,164,0.05));
+  border-radius: 16px;
+  text-align: center;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.contact-form {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 520px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(14,165,164,0.15);
+}
+
+.contact-btn {
+  width: 160px;
+  margin: 0 auto;
+  font-size: 1rem;
+  padding: 12px 18px;
+  border-radius: 10px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.contact-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(14,165,164,0.3);
+}
+
+
+
+    @keyframes fadeInUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <Navbar client:load />
+
+
+  <main class="page-content">
+    <Slider client:load />
+
+    <h2 id="places" class="section-title">Top Attractions in Odisha</h2>
+
+    <section class="grid attractions">
+      {attractions.map((a) => (
+        <article id={a.id} class="card" >
+          <img src={a.image} alt={a.title} loading="lazy" />
+          <div class="card-body">
+            <h3>{a.title}</h3>
+            <p>{a.desc}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <h2 id="festivals" class="section-title">Festivals & Events</h2>
+    <section class="grid festivals">
+      {festivals.map((f, i) => (
+        <article class="card" >
+          <img src={f.image} alt={f.title} loading="lazy" />
+          <div class="card-body">
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+  <h2 id="gallery" class="section-title">Odisha Gallery</h2>
+<section class="grid gallery-grid">
+  {gallery.map((src, i) => (
+    <div key={i} class="gallery-card">
+      <div class="gallery-card-inner">
+        <div class="gallery-card-front">
+          <img src={src} alt={`Odisha image ${i+1}`} loading="lazy" />
+        </div>
+        <div class="gallery-card-back">
+          Odisha Image {i + 1}
+        </div>
+      </div>
+    </div>
+  ))}
+</section>
+
+
+    <h2 id="food" class="section-title">Odisha Cuisine</h2>
+<section class="grid festivals">
+  {foods.map((f, i) => (
+    <article key={i} class="food-card">
+      <img src={f.image} alt={f.title} loading="lazy" />
+      <div class="card-body">
+        <h3>{f.title}</h3>
+        <p>{f.desc}</p>
+      </div>
+    </article>
+  ))}
+</section>
+
+
+
+   <section id="contact" class="contact">
+  <h3>Plan Your Trip to Odisha</h3>
+  <p>Looking for customised itineraries, travel tips, or festival schedules? Send us a message!</p>
+
+  <form class="contact-form" onSubmit={(e) => e.preventDefault()}>
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+
+    <button type="submit" class="btn contact-btn">Send Message</button>
+  </form>
+</section>
+
+  </main>
+
+  <Footer />
+</body>
